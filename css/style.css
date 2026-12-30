@@ -631,7 +631,76 @@ button{
     color: var(--violeta);
 }
 
-@media (max-width: 1150px){
+.certificados{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 1.5rem;
+    list-style: none;
+}
+
+.certificado{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 1.5rem;
+    overflow: hidden;
+    background: var(--azul-escuro);
+    border: 1px solid var(--azul-borda);
+    border-radius: 1rem;
+    transition: border-color 0.2s, translate 0.2s;
+}
+
+.certificado:hover{
+    border-color: var(--ciano);
+    translate: 0 -0.3rem;
+}
+
+.certificado h3{
+    font-size: 1.2rem;
+    line-height: 1.3;
+}
+
+.certificado .lugar{
+    color: var(--texto-suave);
+}
+
+.previa{
+    position: relative;
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    margin: -1.5rem -1.5rem 0.6rem;
+    overflow: hidden;
+}
+
+.previa img{
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 7 / 5;
+    object-fit: cover;
+    filter: brightness(0.6);
+    transition: filter 0.3s, scale 0.3s;
+}
+
+.certificado:hover .previa img{
+    filter: brightness(0.85);
+    scale: 1.05;
+}
+
+.previa .botao{
+    position: absolute;
+    background: rgb(5 6 15 / 0.85);
+    border-color: var(--ciano);
+}
+
+.previa .botao:hover{
+    color: var(--preto);
+    background: var(--ciano);
+}
+
+@media (max-width: 1280px){
     .relogio{
         margin-left: auto;
     }

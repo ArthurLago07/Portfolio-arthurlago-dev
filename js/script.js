@@ -348,3 +348,64 @@ function montarLetreiro() {
 }
 
 montarLetreiro();
+
+
+const certificados = [
+    {
+        nome: "Lógica de Programação",
+        lugar: "SENAI",
+        ano: 2025,
+        horas: 14,
+        arquivo: "logica-senai"
+    },
+    {
+        nome: "Introdução à Programação Orientada a Objetos (POO)",
+        lugar: "Fundação Bradesco",
+        ano: 2025,
+        horas: 5,
+        arquivo: "poo-bradesco"
+    },
+    {
+        nome: "Rotinas Administrativas",
+        lugar: "Instituto Federal de Brasília (IFB)",
+        ano: 2025,
+        horas: 30,
+        arquivo: "rotinas-ifb"
+    }
+];
+
+const listaCertificados = document.querySelector(".certificados");
+
+function criar(tag, classe, texto) {
+    const elemento = document.createElement(tag);
+    elemento.className = classe;
+    elemento.textContent = texto;
+    return elemento;
+}
+
+function montarCertificados() {
+    for (const certificado of certificados) {
+        const caminho = `img/certificados/${certificado.arquivo}`;
+        const cartao = criar("li", "certificado", "");
+        const previa = criar("div", "previa", "");
+        const imagem = document.createElement("img");
+        const link = criar("a", "botao", "Ver certificado");
+
+        imagem.src = `${caminho}.jpg`;
+        imagem.alt = "";
+        link.href = `${caminho}.pdf`;
+        link.target = "_blank";
+        link.setAttribute("aria-label", `Ver certificado de ${certificado.nome}, abre em nova aba`);
+
+        previa.append(imagem, link);
+        cartao.append(
+            previa,
+            criar("p", "ano", `${certificado.ano} · ${certificado.horas} horas`),
+            criar("h3", "", certificado.nome),
+            criar("p", "lugar", certificado.lugar)
+        );
+        listaCertificados.append(cartao);
+    }
+}
+
+montarCertificados();
