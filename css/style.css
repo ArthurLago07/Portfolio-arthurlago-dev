@@ -787,6 +787,77 @@ button{
     line-height: 1.5;
 }
 
+.filtros{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.filtro{
+    padding: 0.6rem 1.2rem;
+    color: var(--texto-suave);
+    background: var(--azul-escuro);
+    border: 1px solid var(--azul-borda);
+    border-radius: 2rem;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.filtro:hover{
+    color: var(--texto);
+    border-color: var(--ciano);
+}
+
+.filtro[aria-pressed="true"]{
+    color: var(--preto);
+    font-weight: 700;
+    background: var(--ciano);
+    border-color: var(--ciano);
+}
+
+.projetos{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+    gap: 1.5rem;
+    list-style: none;
+}
+
+.projeto .previa img{
+    aspect-ratio: 16 / 9;
+    object-position: top;
+    filter: none;
+}
+
+.projeto > p{
+    line-height: 1.6;
+    color: var(--texto-suave);
+}
+
+.projeto > .ano{
+    color: var(--ciano);
+}
+
+.tecnologias{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.6rem;
+    list-style: none;
+}
+
+.tecnologias li{
+    padding: 0.25rem 0.7rem;
+    font-family: var(--fonte-codigo);
+    font-size: 0.75rem;
+    border: 1px solid var(--azul-borda);
+    border-radius: 2rem;
+}
+
+.projeto .acoes{
+    justify-content: start;
+    margin-top: auto;
+}
+
 @media (min-width: 901px){
     .principal{
         --palco: min(56vw, (100dvh - 14.5rem) * 1.5);

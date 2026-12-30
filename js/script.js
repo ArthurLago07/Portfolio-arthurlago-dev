@@ -457,3 +457,87 @@ function animarContadores() {
 montarHabilidades();
 animarContadores();
 window.addEventListener("hashchange", animarContadores);
+
+const projetos = [
+    {
+        nome: "Carga Certa",
+        area: "Front-end",
+        ano: 2026,
+        texto: "Landing page de um personal trainer fictício de Brasília. Apresenta o acompanhamento, um método de 45 dias e as dúvidas frequentes, com botões pensados para levar ao WhatsApp.",
+        tecnologias: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
+        imagem: "carga-certa.jpg",
+        site: "https://arthurlago07.github.io/Personal-landing-page/",
+        codigo: "https://github.com/ArthurLago07/Personal-landing-page"
+    },
+    {
+        nome: "Portfólio arthurlago.dev",
+        area: "Front-end",
+        ano: 2026,
+        texto: "Este site, feito do zero e sem frameworks. Tem agenda e relógio no horário de Brasília, animações e páginas em tela cheia.",
+        tecnologias: ["HTML", "CSS", "JavaScript", "Git"],
+        imagem: "portfolio.jpg",
+        codigo: "https://github.com/ArthurLago07/Portfolio-arthurlago-dev"
+    }
+];
+
+const areas = ["Todos", "Front-end", "Back-end"];
+const listaProjetos = document.querySelector(".projetos");
+const filtros = document.querySelector(".filtros");
+const semProjetos = document.querySelector(".sem-projetos");
+
+function criarLink(texto, endereco, projeto) {
+    const link = criar("a", "botao", texto);
+    link.href = endereco;
+    link.target = "_blank";
+    link.setAttribute("aria-label", `${texto} de ${projeto}, abre em nova aba`);
+    return link;
+}
+
+function criarProjeto(projeto) {
+    const cartao = criar("li", "certificado projeto", "");
+    const previa = criar("div", "previa", "");
+    const imagem = document.createElement("img");
+    const tecnologias = criar("ul", "tecnologias", "");
+    const acoes = criar("div", "acoes", "");
+
+    imagem.src = `img/projetos/${projeto.imagem}`;
+    imagem.alt = `Tela inicial do projeto ${projeto.nome}`;
+    previa.append(imagem);
+
+    for (const tecnologia of projeto.tecnologias) {
+        tecnologias.append(criar("li", "", tecnologia));
+    }
+
+    if (projeto.site) acoes.append(criarLink("Ver site", projeto.site, projeto.nome));
+    acoes.append(criarLink("Ver código", projeto.codigo, projeto.nome));
+
+    cartao.append(
+        previa,
+        criar("p", "ano", `${projeto.ano} · ${projeto.area}`),
+        criar("h3", "", projeto.nome),
+        criar("p", "", projeto.texto),
+        tecnologias,
+        acoes
+    );
+    return cartao;
+}
+
+function filtrarProjetos(area) {
+    const escolhidos = projetos.filter((projeto) => area === "Todos" || projeto.area === area);
+
+    listaProjetos.replaceChildren(...escolhidos.map(criarProjeto));
+    semProjetos.textContent = escolhidos.length === 0 ? `Ainda não tenho projetos de ${area}. Estou estudando para chegar lá.` : "";
+
+    for (const filtro of filtros.children) {
+        filtro.setAttribute("aria-pressed", filtro.textContent === area);
+    }
+}
+
+for (const area of areas) {
+    const filtro = criar("button", "filtro", area);
+    filtro.type = "button";
+    filtro.addEventListener("click", () => filtrarProjetos(area));
+    filtros.append(filtro);
+}
+
+filtrarProjetos("Todos");
