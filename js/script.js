@@ -541,3 +541,21 @@ for (const area of areas) {
 }
 
 filtrarProjetos("Todos");
+
+const email = "arthurlaagoo@gmail.com";
+const botaoCopiar = document.querySelector(".copiar");
+const avisoCopia = document.querySelector(".aviso-copia");
+
+async function copiarEmail() {
+    try {
+        await navigator.clipboard.writeText(email);
+        avisoCopia.textContent = "E-mail copiado!";
+    } catch {
+        avisoCopia.textContent = `Não consegui copiar. O e-mail é ${email}`;
+    }
+
+    await esperar(3000);
+    avisoCopia.textContent = "";
+}
+
+botaoCopiar.addEventListener("click", copiarEmail);
