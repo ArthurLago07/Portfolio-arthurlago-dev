@@ -256,3 +256,59 @@ if (!semMovimento) {
 
     requestAnimationFrame(animarRede);
 }
+
+const agendaAberta = true;
+const fuso = "America/Sao_Paulo";
+
+const semana = [
+    { nome: "Segunda", trabalho: true },
+    { nome: "Terça", trabalho: true },
+    { nome: "Quarta", trabalho: true },
+    { nome: "Quinta", trabalho: true },
+    { nome: "Sexta", trabalho: true},
+    { nome: "Sábado", trabalho: true},
+    { nome: "Domingo", trabalho: false}
+];
+
+const estado = document.querySelector(".estado");
+const estadoHoje = document.querySelector(".estado-hoje");
+const listaDias = document.querySelector(".dias");
+const relogio = document.querySelector(".relogio time");
+
+function montarAgenda() {
+    estado.classList.toggle("aberta", agendaAberta);
+    estado.querySelector("strong").textContent = agendaAberta ? "Agenda aberta" : "Agenda fechada";
+
+    for (const dia of semana) {
+        const item = document.createElement("li");
+        const bolinha = document.createElement("span");
+
+        bolinha.className = "bolinha";
+        item.append(bolinha, dia.nome.slice(0, 3));
+        item.classList.toggle("trabalho", dia.trabalho);
+        item.setAttribute("aria-label", `${dia.nome}: ${dia.trabalho ? "trabalho" : "folga"}`);
+        listaDias.append(item);
+    }
+}
+
+function atualizarRelogio() {
+    const agora = new Date();
+    const hoje = agora.toLocaleDateString("pt-BR", { timeZone: fuso, weekday: "long" });
+
+    relogio.textContent = agora.toLocaleTimeString("pt-BR", { timeZone: fuso });
+
+    semana.forEach((dia, indice) => {
+        const item = listaDias.children[indice];
+
+        if (hoje.startsWith(dia.nome.toLowerCase())) {
+            item.setAttribute("aria-current", "date");
+            estadoHoje.textContent = dia.trabalho ? "· hoje é dia de trabalho" : "· hoje é folga";
+        } else {
+            item.removeAttribute("aria-current");
+        }
+    });
+}
+
+montarAgenda();
+atualizarRelogio();
+setInterval(atualizarRelogio, 1000);

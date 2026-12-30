@@ -7,7 +7,7 @@
     <title>Arthur Lago | arthurlago.dev</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;700&display=swap">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/script.js" defer></script>
 </head>
@@ -29,9 +29,23 @@
             <button type="button" data-pagina="contato">Contato</button>
             <button type="button" data-pagina="curriculo">Currículo</button>
         </nav>
+
+        <p class="relogio">
+            <span class="bolinha pulsa"></span>
+            Brasília
+            <time></time>
+        </p>
     </header>
 
     <main class="principal">
+        <section class="agenda" aria-label="Agenda">
+            <p class="estado">
+                <span class="bolinha pulsa"></span>
+                <strong></strong>
+                <span class="estado-hoje"></span>
+            </p>
+            <ul class="dias"></ul>
+        </section>
         <div class="palco">
             <h1 class="nome">
                 <span class="nome-arthur">Arthur</span>

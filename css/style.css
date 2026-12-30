@@ -5,6 +5,8 @@
     --azul-eletrico: #3d7bff;
     --ciano: #38e1ff;
     --violeta: #8b5cf6;
+    --verde: #00d68f;
+    --fonte-codigo: "JetBrains Mono", Consolas, monospace;
     --texto: #eef2ff;
     --texto-suave: #a3aed0;
 
@@ -111,7 +113,7 @@ button{
     container-type: inline-size;
     display: grid;
     justify-items: center;
-    width: min(100%, 125dvh);
+    width: min(100%, 108dvh);
     aspect-ratio: 3 / 2;
 }
 
@@ -375,8 +377,137 @@ button{
     }
 }
 
-@media (max-width: 1000px){
+.relogio{
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 1rem;
+    font-family: var(--fonte-codigo);
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+    background: var(--azul-escuro);
+    border: 1px solid var(--azul-borda);
+    border-radius: 2rem;
+}
+
+.relogio .bolinha{
+    color: var(--ciano);
+}
+
+.bolinha{
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.pulsa{
+    animation: pulsar 1.6s ease-out infinite;
+}
+
+@keyframes pulsar{
+    from{
+        box-shadow: 0 0 0 0 currentColor;
+    }
+    to{
+        box-shadow: 0 0 0 0.6rem transparent;
+    }
+}
+
+.agenda{
+    display: grid;
+    justify-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+.estado{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem 0.7rem;
+    padding: 0.5rem 1.2rem;
+    color: var(--preto);
+    background: var(--texto);
+    border-radius: 2rem;
+}
+
+.estado.aberta{
+    background: var(--verde);
+    animation: brilhar 1.6s ease-in-out infinite;
+}
+
+@keyframes brilhar{
+    50%{
+        box-shadow: 0 0 1.5rem var(--verde);
+    }
+}
+
+.estado strong{
+    font-size: 0.9rem;
+    font-weight: 800;
+    font-stretch: 125%;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.estado-hoje{
+    font-family: var(--fonte-codigo);
+    font-size: 0.75rem;
+}
+
+.dias{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+    list-style: none;
+}
+
+.dias li{
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.7rem;
+    font-family: var(--fonte-codigo);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+    background: var(--azul-escuro);
+    border: 1px solid var(--azul-borda);
+    border-radius: 2rem;
+}
+
+.dias .bolinha{
+    color: var(--texto);
+}
+
+.dias .trabalho .bolinha{
+    color: var(--verde);
+}
+
+.dias li[aria-current]{
+    color: var(--texto);
+    border-color: var(--ciano);
+}
+
+.dias li[aria-current]::after{
+    content: "· hoje";
+    text-transform: none;
+    color: var(--ciano);
+}
+
+@media (max-width: 1150px){
+    .relogio{
+        margin-left: auto;
+    }
+
     .botao-menu{
+        order: 1;
         display: block;
     }
 
@@ -416,6 +547,17 @@ button{
     .boneco{
         width: 100%;
         margin-bottom: 10cqi;
+    }
+}
+
+@media (max-width: 480px){
+    .topo{
+        flex-wrap: wrap;
+    }
+
+    .relogio{
+        order: 2;
+        margin: 0 auto;
     }
 }
 
