@@ -146,3 +146,113 @@ if (semMovimento){
     window.addEventListener("pointermove", inclinarBoneco);
     falar();
 }
+
+const rede = document.querySelector(".rede");
+const pincel = rede.getContext("2d");
+const cores = getComputedStyle(document.documentElement);
+const corAtomo = cores.getPropertyValue("--ciano");
+const corLinha = cores.getPropertyValue("--azul-eletrico");
+const alcance = 130;
+const alcanceMouse = 180;
+const mouse = { x: -999, y: -999};
+
+let atomos = [];
+let tempoAnterior = 0;
+
+function criarAtomos() {
+    const quantidade = Math.min(90, Math.round((rede.width * rede.height) / 13000));
+
+    atomos = Array.from({ length: quantidade}, () => ({
+        x: Math.random() * rede.width,
+        y: Math.random() * rede.height,
+        vx: (Math.random() - 0.5) * 0.5,
+        vy: (Math.random() - 0.5) * 0.5,
+        raio: 1 + Math.random() * 1.5
+    }));
+}
+
+function ajustarRede() {
+    const mudouLargura = rede.width !== rede.clientWidth;
+    rede.width = rede.clientWidth;
+    rede.height = rede.clientHeight;
+
+    if (mudouLargura) criarAtomos();
+    desenharRede();
+}
+
+function moverAtomos(passo) {
+    for (const atomo of atomos) {
+        atomo.x += atomo.vx * passo;
+        atomo.y += atomo.vy * passo;
+
+        const dx = atomo.x - mouse.x;
+        const dy = atomo.y - mouse.y;
+        const distancia = Math.hypot(dx, dy);
+
+        if (distancia > 0 && distancia < alcanceMouse / 2) {
+            atomo.x += (dx / distancia) * passo;
+            atomo.y += (dy / distancia) * passo;
+        }
+
+        if (atomo.x < 0) atomo.vx = Math.abs(atomo.vx);
+        if (atomo.x > rede.width) atomo.vx = -Math.abs(atomo.vx);
+        if (atomo.y < 0) atomo.vy = Math.abs(atomo.vy);
+        if (atomo.y > rede.height) atomo.vy = -Math.abs(atomo.vy);
+    }
+}
+
+function ligar(a, b, limite, cor) {
+    const distancia = Math.hypot(a.x - b.x, a.y - b.y);
+    if (distancia > limite) return;
+
+    pincel.globalAlpha = (1 - distancia / limite) * 0.5;
+    pincel.strokeStyle = cor;
+    pincel.beginPath();
+    pincel.moveTo(a.x, a.y);
+    pincel.lineTo(b.x, b.y);
+    pincel.stroke();
+}
+
+function desenharRede() {
+    pincel.clearRect(0, 0, rede.width, rede.height);
+
+    atomos.forEach((atomo, indice) => {
+        for (let i = indice + 1; i < atomos.length; i++) {
+            ligar(atomo, atomos[i], alcance, corLinha);
+        }
+        ligar(atomo, mouse, alcanceMouse, corAtomo);
+
+        pincel.globalAlpha = 0.7;
+        pincel.fillStyle = corAtomo;
+        pincel.beginPath();
+        pincel.arc(atomo.x, atomo.y, atomo.raio, 0, Math.PI * 2);
+        pincel.fill();
+    });
+}
+
+function animarRede(tempo) {
+    const passo = Math.min((tempo - tempoAnterior) / 16, 3);
+    tempoAnterior = tempo;
+
+    moverAtomos(passo);
+    desenharRede();
+    requestAnimationFrame(animarRede);
+}
+
+ajustarRede();
+window.addEventListener("resize", ajustarRede);
+
+if (!semMovimento) {
+    window.addEventListener("pointermove", (evento) => {
+        if (evento.pointerType !== "mouse") return;
+        mouse.x = evento.clientX;
+        mouse.y = evento.clientY;
+    });
+
+    document.documentElement.addEventListener("pointerleave", () => {
+        mouse.x = -999;
+        mouse.y = -999;
+    });
+
+    requestAnimationFrame(animarRede);
+}
