@@ -98,6 +98,7 @@ button{
 }
 
 .palco{
+    position: relative;
     container-type: inline-size;
     display: grid;
     justify-items: center;
@@ -145,6 +146,9 @@ button{
     linear-gradient(to right, transparent, #000 13%, #000 87%, transparent),
     linear-gradient(to bottom, #000 75%, transparent);
     mask-composite: intersect;
+    transform: perspective(60rem) rotateX(var(--inclina-x, 0deg)) rotateY(var(--inclina-y, 0deg));
+    transition: transform 0.25s ease-out;
+    animation: flutuar 5s ease-in-out infinite;
 }
 
 .nome-lago{
@@ -289,6 +293,77 @@ button{
 .fatos dd{
     line-height: 1.5;
     color: var(--texto-suave);
+}
+
+@keyframes flutuar{
+    50%{
+        translate: 0 -1.2cqi;
+    }
+}
+
+.selos{
+    list-style: none;
+}
+
+.selo{
+    position: absolute;
+    top: 56%;
+    left:50%;
+    padding: 0.4rem 0.9rem;
+    font-size: clamp(0.7rem, 1.8cqi, 1rem);
+    font-weight: 700;
+    background: var(--azul-escuro);
+    border: 1px solid var(--cor);
+    border-radius: 2rem;
+    transform:
+        translate(-50%, -50%)
+        translate(calc(var(--x, 0) * 1cqi), calc(var(--y, 0) * 1cqi))
+        scale(var(--escala, 1));
+}
+
+.selo-html{
+    --cor: var(--ciano);
+}
+
+.selo-css{
+    --cor: var(--azul-eletrico);
+}
+
+.selo-js{
+    --cor: var(--violeta);
+}
+
+.balao{
+    position: absolute;
+    top: 17cqi;
+    left: 63%;
+    z-index: 4;
+    width: min(34cqi, 15rem);
+    min-height: 4.2em;
+    padding: 0.7rem 0.9em;
+    font-size: clamp(0.75rem, 1.8cqi, 1rem);
+    line-height: 1.4;
+    text-align: left;
+    background: var(--azul-escuro);
+    border: 1px solid var(--azul-borda);
+    border-radius: 1rem 1rem 1rem 0;
+}
+
+.balao::after{
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    background: var(--ciano);
+    animation: piscar 1s steps(2) infinite;
+}
+
+@keyframes piscar{
+    50%{
+        opacity: 0;
+    }
 }
 
 @media (max-width: 1000px){
