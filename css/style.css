@@ -94,22 +94,61 @@ button{
     align-content: center;
     justify-items: center;
     text-align: center;
-    padding: 2rem 1rem;
+    padding: 1rem 1rem 2rem;
+}
+
+.palco{
+    container-type: inline-size;
+    display: grid;
+    justify-items: center;
+    width: min(100%, 125dvh);
+    aspect-ratio: 3 / 2;
+}
+
+.nome,
+.boneco{
+    grid-area: 1 / 1;
 }
 
 .nome{
-    font-size: clamp(3rem, 15vw, 13rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    font-size: 17cqi;
     font-weight: 900;
     font-stretch: 125%;
-    line-height: 0.9;
+    line-height: 0.8;
     text-transform: uppercase;
 }
 
 .nome span{
-    display: block;
+    position: relative;
+}
+
+.nome-arthur{
+    z-index: 1;
+}
+
+.boneco{
+    position: relative;
+    z-index: 2;
+    align-self: end;
+    width: 64%;
+    height: auto;
+    margin-bottom: 6.7cqi;
+    aspect-ratio: 6 / 5;
+    object-fit: cover;
+    object-position: bottom;
+    mask-image:
+    linear-gradient(to right, transparent, #000 13%, #000 87%, transparent),
+    linear-gradient(to bottom, #000 75%, transparent);
+    mask-composite: intersect;
 }
 
 .nome-lago{
+    z-index: 3;
     color: var(--azul-eletrico);
 }
 
@@ -282,6 +321,17 @@ button{
     .menu button{
         padding: 0.8rem 1rem;
         text-align: left;
+    }
+}
+
+@media (max-width: 640px){
+    .palco{
+        aspect-ratio: 1 / 1;
+    }
+
+    .boneco{
+        width: 100%;
+        margin-bottom: 10cqi;
     }
 }
 
