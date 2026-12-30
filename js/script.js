@@ -312,3 +312,39 @@ function atualizarRelogio() {
 montarAgenda();
 atualizarRelogio();
 setInterval(atualizarRelogio, 1000);
+
+const palavras = [
+    "Freela",
+    "Estágio",
+    "Júnior",
+    "@arthurlago.dev",
+    "Front-end",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Git",
+    "GitHub",
+    "Back-end em estudo"
+];
+
+const trilho = document.querySelector(".trilho");
+
+function montarLetreiro() {
+    const lista = document.createElement("ul");
+
+    for (const palavra of palavras) {
+        const item = document.createElement("li");
+        item.textContent = palavra;
+        lista.append(item);
+    }
+
+    trilho.append(lista);
+
+    for (let i = 0; i < 3; i++) {
+        const copia = lista.cloneNode(true);
+        copia.setAttribute("aria-hidden", "true");
+        trilho.append(copia);
+    }
+}
+
+montarLetreiro();
