@@ -858,6 +858,76 @@ button{
     margin-top: auto;
 }
 
+.contatos{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    list-style: none;
+}
+
+.contato{
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    color: var(--texto-suave);
+    text-decoration: none;
+    background: var(--azul-escuro);
+    border: 1px solid var(--azul-borda);
+    border-radius: 1rem;
+    transition: border-color 0.2s, translate 0.2s;
+}
+
+.contato:hover{
+    border-color: var(--ciano);
+    translate: 0 -0.3rem;
+}
+
+.contato svg{
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    fill: none;
+    stroke: var(--ciano);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: scale 0.2s, rotate 0.2s;
+}
+
+.contato svg.cheio{
+    fill: var(--ciano);
+    stroke: none;
+}
+
+.contato:hover svg{
+    scale: 1.15;
+    rotate: -6deg;
+}
+
+.contato span{
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.contato strong{
+    display: block;
+    margin-bottom: 0.2rem;
+    font-size: 1.2rem;
+    color: var(--texto);
+}
+
+.copiar{
+    background: var(--azul-escuro);
+}
+
+.aviso-copia{
+    min-height: 1.5em;
+    margin-top: 0.75rem;
+    color: var(--ciano);
+}
+
 @media (min-width: 901px){
     .principal{
         --palco: min(56vw, (100dvh - 14.5rem) * 1.5);
