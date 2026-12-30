@@ -1,3 +1,16 @@
+:root{
+    --preto: #05060f;
+    --azul-escuro: #0b1430;
+    --azul-borda: #1e2c5c;
+    --azul-eletrico: #3d7bff;
+    --ciano: #38e1ff;
+    --violeta: #8b5cf6;
+    --texto: #eef2ff;
+    --texto-suave: #a3aed0;
+
+    --fonte: "Archivo", system-ui, sans-serif;
+}
+
 *{
     margin: 0;
     padding: 0;
@@ -8,12 +21,22 @@ body{
     min-height: 100dvh;
     display: grid;
     grid-template-rows: auto 1fr auto;
-    font-family: system-ui, sans-serif;
+    font-family: var(--fonte);
+    color: var(--texto);
+    background: 
+    radial-gradient(circle at 20% 30%, rgb(61 123 255 / 0.18), transparent 45%),
+    radial-gradient(circle at 80% 70%, rgb(139 92 246 / 0.16), transparent 45%), 
+    var(--preto);
 }
 
 button{
     font: inherit;
     cursor: pointer;
+}
+
+:focus-visible{
+    outline: 2px solid var(--ciano);
+    outline-offset: 3px;
 }
 
 .topo{
@@ -22,7 +45,12 @@ button{
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
-    padding: 1rem 2rem;
+    padding: 1rem clamp(1rem, 4vw, 3rem);
+}
+
+.marca{
+    font-weight: 700;
+    color: var(--ciano);
 }
 
 .menu{
@@ -32,14 +60,52 @@ button{
     justify-content: center;
 }
 
+.menu button{
+    padding: 0.5rem 0.9rem;
+    color: var(--texto-suave);
+    background: var(--azul-escuro);
+    border: 1px solid var(--azul-borda);
+    border-radius: 0.5rem;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.menu button:hover{
+    color: var(--texto);
+    border-color: var(--azul-eletrico);
+}
+
 .principal{
     display: grid;
     place-content: center;
     text-align: center;
-    padding: 2rem;
+    padding: 2rem 1rem;
+}
+
+.nome{
+    font-size: clamp(3rem, 15vw, 13rem);
+    font-weight: 900;
+    font-stretch: 125%;
+    line-height: 0.9;
+    text-transform: uppercase;
+}
+
+.nome span{
+    display: block;
+}
+
+.nome-lago{
+    color: var(--azul-eletrico);
+}
+
+.cargo{
+    margin-top: 1.5rem;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: var(--texto-suave);
 }
 
 .rodape{
-    padding: 1rem 2rem;
+    padding: 1rem;
     text-align: center;
+    color: var(--texto-suave);
+    border-top: 1px solid var(--azul-borda);
 }
