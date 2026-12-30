@@ -552,6 +552,85 @@ button{
     color: var(--ciano);
 }
 
+.sobre{
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4rem);
+}
+
+.foto{
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--violeta);
+    border-radius: 1.5rem;
+    box-shadow: 0 0 3rem rgb(139 92 246 / 0.35);
+}
+
+.sobre p{
+    margin-bottom: 1rem;
+    line-height: 1.7;
+    color: var(--texto-suave);
+}
+
+.sobre .abertura{
+    font-size: 1.25rem;
+    line-height: 1.5;
+    color: var(--texto);
+}
+
+.linha{
+    display: grid;
+    gap: 2.2rem;
+    max-width: 45rem;
+    margin-left: 0.5rem;
+    padding-left: 2rem;
+    list-style: none;
+    border-left: 2px solid var(--azul-borda);
+}
+
+.linha li{
+    position: relative;
+    line-height: 1.6;
+    color: var(--texto-suave);
+}
+
+.linha li::before{
+    content: "";
+    position: absolute;
+    top: 0.25rem;
+    left: calc(-2rem - 1px);
+    width: 0.9rem;
+    height: 0.9rem;
+    background: var(--preto);
+    border: 2px solid var(--ciano);
+    border-radius: 50%;
+    translate: -50% 0;
+}
+
+.linha li:last-child::before{
+    background: var(--ciano);
+    box-shadow: 0 0 1rem var(--ciano);
+}
+
+.ano{
+    font-family: var(--fonte-codigo);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ciano);
+}
+
+.linha h3{
+    font-size: 1.2rem;
+    color: var(--texto);
+}
+
+.lugar{
+    font-weight: 600;
+    color: var(--violeta);
+}
+
 @media (max-width: 1150px){
     .relogio{
         margin-left: auto;
@@ -591,6 +670,9 @@ button{
 }
 
 @media (max-width: 640px){
+    .sobre{
+        grid-template-columns: minmax(0, 1fr);
+    }
     .palco{
         aspect-ratio: 1 / 1;
     }
