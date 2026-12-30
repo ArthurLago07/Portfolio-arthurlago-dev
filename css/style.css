@@ -20,6 +20,7 @@
 body{
     min-height: 100dvh;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
     font-family: var(--fonte);
     color: var(--texto);
@@ -89,7 +90,9 @@ button{
 
 .principal{
     display: grid;
-    place-content: center;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    justify-items: center;
     text-align: center;
     padding: 2rem 1rem;
 }
@@ -189,6 +192,64 @@ button{
     font-weight: 900;
     font-stretch: 125%;
     line-height: 1;
+}
+
+.resumo{
+    max-width: 36rem;
+    margin-top: 1rem;
+    line-height: 1.6rem;
+}
+
+.acoes{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.botao{
+    padding: 0.8rem 1.5rem;
+    color: var(--texto);
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--azul-borda);
+    border-radius: 0.5rem;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.botao:hover{
+    border-color: var(--ciano);
+}
+
+.botao-destaque{
+    color: var(--preto);
+    background: var(--ciano);
+    border-color: var(--ciano);
+}
+
+.botao-destaque:hover{
+    background: var(--texto);
+}
+
+.fatos{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 60rem;
+    margin-top: 2.5rem;
+}
+
+.fatos dt{
+    margin-bottom: 0.3rem;
+    font-weight: 700;
+    color: var(--ciano);
+}
+
+.fatos dd{
+    line-height: 1.5;
+    color: var(--texto-suave);
 }
 
 @media (max-width: 1000px){
