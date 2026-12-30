@@ -9,14 +9,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
 <body>
     
     <header class="topo">
         <p class="marca">arthurlago.dev</p>
 
-        <nav class="menu" aria-label="Menu principal">
-            <button type="button" data-pagina="inicio">Início</button>
+        <button type="button" class="botao-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+        
+        <nav class="menu" id="menu" aria-label="Menu principal">
+            <button type="button" data-pagina="inicio" aria-current="page">Início</button>
             <button type="button" data-pagina="sobre">Sobre</button>
             <button type="button" data-pagina="trajetoria">Trajetória</button>
             <button type="button" data-pagina="front-end">Front-end</button>

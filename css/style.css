@@ -40,8 +40,9 @@ button{
 }
 
 .topo{
+    position: relative;
+    z-index: 10;
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
@@ -53,25 +54,37 @@ button{
     color: var(--ciano);
 }
 
-.menu{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    justify-content: center;
-}
-
-.menu button{
-    padding: 0.5rem 0.9rem;
-    color: var(--texto-suave);
+.botao-menu{
+    display: none;
+    padding: 0.6rem 1rem;
+    color: var(--texto);
     background: var(--azul-escuro);
     border: 1px solid var(--azul-borda);
     border-radius: 0.5rem;
+}
+
+.menu{
+    display: flex;
+    gap: 0.25rem;
+}
+
+.menu button{
+    padding: 0.5rem 0.8rem;
+    color: var(--texto-suave);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
     transition: color 0.2s, border-color 0.2s;
 }
 
 .menu button:hover{
     color: var(--texto);
     border-color: var(--azul-eletrico);
+}
+
+.menu button[aria-current="page"]{
+    color: var(--texto);
+    border-color: var(--ciano);
 }
 
 .principal{
@@ -108,4 +121,37 @@ button{
     text-align: center;
     color: var(--texto-suave);
     border-top: 1px solid var(--azul-borda);
+}
+
+@media (max-width: 1000px){
+    .botao-menu{
+        display: block;
+    }
+
+    .menu{
+        position: absolute;
+        top: 100%;
+        left: 1rem;
+        right: 1rem;
+        flex-direction: column;
+        padding: 0.5rem;
+        background: var(--azul-escuro);
+        border: 1px solid var(--azul-borda);
+        border-radius: 0.75rem;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-0.5rem);
+        transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+    }
+
+    .menu.aberto{
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    .menu button{
+        padding: 0.8rem 1rem;
+        text-align: left;
+    }
 }
