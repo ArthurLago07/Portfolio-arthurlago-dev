@@ -928,6 +928,60 @@ button{
     color: var(--ciano);
 }
 
+.pagina .acoes-curriculo{
+    justify-content: start;
+    margin: 0 0 2rem;
+}
+
+.folha{
+    max-width: 50rem;
+    margin: 0 auto;
+    padding: clamp(1.25rem, 5vw, 3.5rem);
+    line-height: 1.5;
+    color: var(--azul-escuro);
+    background: var(--texto);
+    border-radius: 0.75rem;
+    overflow-wrap: anywhere;
+}
+
+.folha header{
+    padding-bottom: 1rem;
+    text-align: center;
+    border-bottom: 2px solid var(--azul-borda);
+}
+
+.folha h3{
+    font-size: 1.8em;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.folha h4{
+    margin: 1.2em 0 0.5em;
+    font-size: 1em;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--azul-borda);
+    border-bottom: 1px solid var(--texto-suave);
+}
+
+.folha ul{
+    display: grid;
+    gap: 0.6em;
+    list-style: none;
+}
+
+.folha a{
+    color: inherit;
+}
+
+.cv-titulo{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+}
+
 @media (min-width: 901px){
     .principal{
         --palco: min(56vw, (100dvh - 14.5rem) * 1.5);
@@ -1055,4 +1109,55 @@ button{
             animation: none !important;
             transition: none !important
         }
+}
+
+@page{
+    size: A4;
+    margin: 14mm;
+}
+
+@media print{
+    body{
+        display: block;
+        min-height: 0;
+        background: none;
+        overflow: visible;
+    }
+
+    body > :not(#pagina-curriculo),
+    .fechar,
+    .pagina-conteudo > h2,
+    .acoes-curriculo{
+        display: none;
+    }
+
+    #pagina-curriculo{
+        display: block;
+        position: static;
+        padding: 0;
+        overflow: visible;
+        background: none;
+        opacity: 1;
+        visibility: visible;
+        filter: none;
+        transform: none;
+        transition: none;
+    }
+
+    .pagina-conteudo{
+        max-width: none;
+        margin: 0;
+    }
+
+    .folha{
+        max-width: none;
+        padding: 0;
+        font-size: 10pt;
+        line-height: 1.4;
+        background: none;
+    }
+
+    .folha li{
+        break-inside: avoid;
+    }
 }

@@ -473,7 +473,7 @@ const projetos = [
         nome: "Portfólio arthurlago.dev",
         area: "Front-end",
         ano: 2026,
-        texto: "Este site, feito do zero e sem frameworks. Tem agenda e relógio no horário de Brasília, animações e páginas em tela cheia.",
+        texto: "Meu site pessoal, feito do zero e sem frameworks. Tem agenda e relógio no horário de Brasília, animações e páginas em tela cheia.",
         tecnologias: ["HTML", "CSS", "JavaScript", "Git"],
         imagem: "portfolio.jpg",
         codigo: "https://github.com/ArthurLago07/Portfolio-arthurlago-dev"
@@ -559,3 +559,50 @@ async function copiarEmail() {
 }
 
 botaoCopiar.addEventListener("click", copiarEmail);
+
+const meuPdf = "curriculo.pdf";
+
+const cvProjetos = document.querySelector(".cv-projetos");
+const cvCursos = document.querySelector(".cv-cursos");
+const cvHabilidades = document.querySelector(".cv-habilidades");
+const acoesCurriculo = document.querySelector(".acoes-curriculo");
+
+function criarItem(nome, periodo, detalhe) {
+    const item = document.createElement("li");
+    const titulo = criar("p", "cv-titulo", "");
+
+    titulo.append(criar("strong", "", nome), criar("span", "", periodo));
+    item.append(titulo, criar("p", "", detalhe));
+    return item;
+}
+
+function montarCurriculo() {
+    for (const projeto of projetos) {
+        const endereco = projeto.site ?? projeto.codigo;
+        const item = criarItem(projeto.nome, projeto.ano, projeto.texto);
+        const link = criar("a", "", endereco.replace("https://", ""));
+
+        link.href = endereco;
+        item.append(criar("p", "", `Tecnologias: ${projeto.tecnologias.join(", ")}`), link);
+        cvProjetos.append(item);
+    }
+
+    for (const certificado of certificados) {
+        cvCursos.append(criarItem(certificado.nome, certificado.ano, `${certificado.lugar}, ${certificado.horas} horas`));
+    }
+
+    cvHabilidades.textContent = habilidades.map((habilidade) => habilidade.nome).join(", ");
+}
+
+function mostrarMeuPdf() {
+    if (meuPdf === "") return;
+    const link = criar("a", "botao", "Baixar currículo em PDF");
+
+    link.href = `arquivos/${meuPdf}`;
+    link.download = "";
+    acoesCurriculo.append(link);
+}
+
+montarCurriculo();
+mostrarMeuPdf();
+document.querySelector(".imprimir").addEventListener("click", () => window.print());
