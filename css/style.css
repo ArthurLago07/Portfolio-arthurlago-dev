@@ -700,6 +700,93 @@ button{
     background: var(--ciano);
 }
 
+.intro{
+    max-width: 40rem;
+    margin-bottom: 2rem;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: var(--texto-suave);
+}
+
+.numeros{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1.5rem;
+    list-style: none;
+}
+
+.numeros li{
+    padding: 1.25rem 1.5rem;
+    line-height: 1.5;
+    color: var(--texto-suave);
+    background: var(--azul-escuro);
+    border: 1px solid var(--azul-borda);
+    border-radius: 1rem;
+}
+
+.numeros strong{
+    display: block;
+    font-size: 3rem;
+    font-weight: 900;
+    font-stretch: 125%;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    color: var(--ciano);
+}
+
+.subtitulo{
+    margin: 3rem 0 1.5rem;
+    font-size: 1.4rem;
+}
+
+.habilidades{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 2rem 3rem;
+    list-style: none;
+}
+
+.habilidade{
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    color: var(--texto-suave);
+}
+
+.habilidade h3{
+    color: var(--texto);
+}
+
+.barra{
+    grid-column: 1 / -1;
+    height: 0.6rem;
+    overflow: hidden;
+    background: var(--azul-escuro);
+    border-radius: 1rem;
+}
+
+.barra::before{
+    content: "";
+    display: block;
+    width: var(--nivel);
+    height: 100%;
+    background: linear-gradient(to right, var(--azul-eletrico), var(--ciano));
+    border-radius: inherit;
+    transform-origin: left;
+    scale: 0 1;
+    transition: scale 1.2s ease-out 0.3s;
+}
+
+.aberta .barra::before{
+    scale: 1;
+}
+
+.habilidade > p:last-child{
+    grid-column: 1 / -1;
+    line-height: 1.5;
+}
+
 @media (max-width: 1280px){
     .relogio{
         margin-left: auto;

@@ -409,3 +409,51 @@ function montarCertificados() {
 }
 
 montarCertificados();
+
+const habilidades = [
+    { nome: "HTML", nivel: 70, uso: "Páginas organizadas e acessíveis" },
+    { nome: "CSS", nivel: 70, uso: "Layouts responsivos e animações" },
+    { nome: "JavaScript", nivel: 70, uso: "Menus, relógio ao vivo e efeitos interativos" },
+    { nome: "Git e GitHub", nivel: 70, uso: "Branches, commits e pull requests" }
+];
+
+const listaHabilidades = document.querySelector(".habilidades");
+const contadores = document.querySelectorAll("[data-total]");
+
+function montarHabilidades() {
+    for (const habilidade of habilidades) {
+        const item = criar("li", "habilidade", "");
+        const barra = criar("div", "barra", "");
+
+        barra.style.setProperty("--nivel", `${habilidade.nivel}%`);
+        item.append(
+            criar("h3", "", habilidade.nome),
+            criar("p", "ano", `${habilidade.nivel}%`),
+            barra,
+            criar("p", "", habilidade.uso)
+        );
+        listaHabilidades.append(item);
+    }
+}
+
+function contar(elemento) {
+    const total = Number(elemento.dataset.total);
+    const inicio = performance.now();
+
+    function passo() {
+        const progresso = Math.min((performance.now() - inicio) / 1200, 1);
+        elemento.textContent = Math.round(total * progresso);
+        if (progresso < 1) requestAnimationFrame(passo);
+    }
+
+    passo();
+}
+
+function animarContadores() {
+    if (semMovimento || location.hash !== "#front-end") return;
+    contadores.forEach(contar);
+}
+
+montarHabilidades();
+animarContadores();
+window.addEventListener("hashchange", animarContadores);
