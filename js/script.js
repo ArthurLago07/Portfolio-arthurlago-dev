@@ -302,6 +302,7 @@ montarLetreiro();
 
 const certificados = [
     {
+        pronto: true,
         nome: "Lógica de Programação",
         lugar: "SENAI",
         ano: 2025,
@@ -309,6 +310,7 @@ const certificados = [
         arquivo: "logica-senai"
     },
     {
+        pronto: true,
         nome: "Introdução à Programação Orientada a Objetos (POO)",
         lugar: "Fundação Bradesco",
         ano: 2025,
@@ -316,13 +318,22 @@ const certificados = [
         arquivo: "poo-bradesco"
     },
     {
+        pronto: true,
         nome: "Rotinas Administrativas",
         lugar: "Instituto Federal de Brasília (IFB)",
         ano: 2025,
         horas: 30,
         arquivo: "rotinas-ifb"
+    },
+    {
+        pronto: false,
+        nome: "Nome do curso",
+        lugar: "Nome da escola",
+        ano: 2027,
+        horas: 0,
+        arquivo: "nome-do-arquivo"
     }
-];
+].filter((certificado) => certificado.pronto);
 
 const listaCertificados = document.querySelector(".certificados");
 
@@ -387,10 +398,10 @@ function montarHabilidades() {
 }
 
 function contar(elemento) {
-    const total = Number(elemento.dataset.total);
     const inicio = performance.now();
 
     function passo() {
+        const total = Number(elemento.dataset.total);
         const progresso = Math.min((performance.now() - inicio) / 1200, 1);
         elemento.textContent = Math.round(total * progresso);
         if (progresso < 1) requestAnimationFrame(passo);
@@ -410,6 +421,7 @@ window.addEventListener("hashchange", animarContadores);
 
 const projetos = [
     {
+        pronto: true,
         nome: "Carga Certa",
         area: "Front-end",
         ano: 2026,
@@ -420,16 +432,67 @@ const projetos = [
         codigo: "https://github.com/ArthurLago07/Personal-landing-page"
     },
     {
-        nome: "Portfólio arthurlago.dev",
+        pronto: false,
+        nome: "Projeto 2",
         area: "Front-end",
-        ano: 2026,
-                texto: "Meu site pessoal, feito do zero e sem frameworks. Tem animações, filtro de projetos e páginas em tela cheia.",
-        tecnologias: ["HTML", "CSS", "JavaScript", "Git"],
-        imagem: "portfolio.jpg",
-        site: "https://arthurlagodev.com.br/",
-        codigo: "https://github.com/ArthurLago07/Portfolio-arthurlago-dev"
+        ano: 2027,
+        texto: "O que é o site, para quem é e o que ele tem.",
+        tecnologias: ["HTML", "CSS", "JavaScript"],
+        imagem: "projeto-2.jpg",
+        site: "https://",
+        codigo: "https://github.com/ArthurLago07/"
+    },
+    {
+        pronto: false,
+        nome: "Projeto 3",
+        area: "Front-end",
+        ano: 2027,
+        texto: "O que é o site, para quem é e o que ele tem.",
+        tecnologias: ["HTML", "CSS", "JavaScript"],
+        imagem: "projeto-3.jpg",
+        site: "https://",
+        codigo: "https://github.com/ArthurLago07/"
+    },
+    {
+        pronto: false,
+        nome: "Projeto 4",
+        area: "Front-end",
+        ano: 2027,
+        texto: "O que é o site, para quem é e o que ele tem.",
+        tecnologias: ["HTML", "CSS", "JavaScript"],
+        imagem: "projeto-4.jpg",
+        site: "https://",
+        codigo: "https://github.com/ArthurLago07/"
+    },
+    {
+        pronto: false,
+        nome: "Projeto 5",
+        area: "Front-end",
+        ano: 2027,
+        texto: "O que é o site, para quem é e o que ele tem.",
+        tecnologias: ["HTML", "CSS", "JavaScript"],
+        imagem: "projeto-5.jpg",
+        site: "https://",
+        codigo: "https://github.com/ArthurLago07/"
+    },
+    {
+        pronto: false,
+        nome: "Projeto 6",
+        area: "Front-end",
+        ano: 2027,
+        texto: "O que é o site, para quem é e o que ele tem.",
+        tecnologias: ["HTML", "CSS", "JavaScript"],
+        imagem: "projeto-6.jpg",
+        site: "https://",
+        codigo: "https://github.com/ArthurLago07/"
     }
-];
+].filter((projeto) => projeto.pronto);
+
+const totalProjetos = document.querySelector(".total-projetos");
+
+totalProjetos.dataset.total = projetos.length;
+totalProjetos.textContent = projetos.length;
+document.querySelector(".nome-total").textContent = projetos.length === 1 ? "projeto feito" : "projetos feitos";
 
 const areas = ["Todos", "Front-end", "Back-end"];
 const listaProjetos = document.querySelector(".projetos");
