@@ -315,6 +315,35 @@ button{
     color: var(--texto-suave);
 }
 
+.principal .fatos{
+    gap: 0.75rem;
+}
+
+.principal .fatos div{
+    padding: 1rem 1.2rem;
+    text-align: left;
+    background: var(--azul-escuro);
+    border: 1px solid var(--azul-borda);
+    border-radius: 0.75rem;
+}
+
+.principal .fatos dt{
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--texto);
+}
+
+.principal .fatos .fato-destaque{
+    background: var(--azul-eletrico);
+    border-color: var(--azul-eletrico);
+}
+
+.principal .fato-destaque dt,
+.principal .fato-destaque dd{
+    color: var(--preto);
+}
+
 @keyframes flutuar{
     50%{
         translate: 0 -1.2cqi;
@@ -386,24 +415,6 @@ button{
     }
 }
 
-.relogio{
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.5rem 1rem;
-    font-family: var(--fonte-codigo);
-    font-size: 0.85rem;
-    font-weight: 700;
-    white-space: nowrap;
-    background: var(--azul-escuro);
-    border: 1px solid var(--azul-borda);
-    border-radius: 2rem;
-}
-
-.relogio .bolinha{
-    color: var(--ciano);
-}
-
 .bolinha{
     flex: none;
     width: 0.5rem;
@@ -461,53 +472,6 @@ button{
     font-stretch: 125%;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-}
-
-.estado-hoje{
-    font-family: var(--fonte-codigo);
-    font-size: 0.75rem;
-}
-
-.dias{
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.4rem;
-    list-style: none;
-}
-
-.dias li{
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.3rem 0.7rem;
-    font-family: var(--fonte-codigo);
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: var(--texto-suave);
-    background: var(--azul-escuro);
-    border: 1px solid var(--azul-borda);
-    border-radius: 2rem;
-}
-
-.dias .bolinha{
-    color: var(--texto);
-}
-
-.dias .trabalho .bolinha{
-    color: var(--verde);
-}
-
-.dias li[aria-current]{
-    color: var(--texto);
-    border-color: var(--ciano);
-}
-
-.dias li[aria-current]::after{
-    content: "· hoje";
-    text-transform: none;
-    color: var(--ciano);
 }
 
 .letreiro{
@@ -984,7 +948,7 @@ button{
 
 @media (min-width: 901px){
     .principal{
-        --palco: min(56vw, (100dvh - 14.5rem) * 1.5);
+        --palco: min(56vw, (100dvh - 12.5rem) * 1.5);
         grid-template-columns: minmax(0, 1fr) var(--palco) minmax(0, 1fr);
         grid-template-rows: auto 1fr auto auto auto 1fr;
         align-content: stretch;
@@ -1032,17 +996,13 @@ button{
         grid-template-columns: minmax(0, 1fr);
         align-self: center;
         justify-self: end;
-        max-width: 15rem;
+        max-width: 17rem;
         margin-top: 0;
         text-align: left;
     }
 }
 
 @media (max-width: 1280px){
-    .relogio{
-        margin-left: auto;
-    }
-
     .botao-menu{
         order: 1;
         display: block;
@@ -1087,17 +1047,6 @@ button{
     .boneco{
         width: 100%;
         margin-bottom: 10cqi;
-    }
-}
-
-@media (max-width: 480px){
-    .topo{
-        flex-wrap: wrap;
-    }
-
-    .relogio{
-        order: 2;
-        margin: 0 auto;
     }
 }
 

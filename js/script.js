@@ -258,60 +258,10 @@ if (!semMovimento) {
 }
 
 const agendaAberta = true;
-const fuso = "America/Sao_Paulo";
-
-const semana = [
-    { nome: "Segunda", trabalho: true },
-    { nome: "Terça", trabalho: true },
-    { nome: "Quarta", trabalho: true },
-    { nome: "Quinta", trabalho: true },
-    { nome: "Sexta", trabalho: true},
-    { nome: "Sábado", trabalho: true},
-    { nome: "Domingo", trabalho: false}
-];
-
 const estado = document.querySelector(".estado");
-const estadoHoje = document.querySelector(".estado-hoje");
-const listaDias = document.querySelector(".dias");
-const relogio = document.querySelector(".relogio time");
 
-function montarAgenda() {
-    estado.classList.toggle("aberta", agendaAberta);
-    estado.querySelector("strong").textContent = agendaAberta ? "Agenda aberta" : "Agenda fechada";
-
-    for (const dia of semana) {
-        const item = document.createElement("li");
-        const bolinha = document.createElement("span");
-
-        bolinha.className = "bolinha";
-        item.append(bolinha, dia.nome.slice(0, 3));
-        item.classList.toggle("trabalho", dia.trabalho);
-        item.setAttribute("aria-label", `${dia.nome}: ${dia.trabalho ? "trabalho" : "folga"}`);
-        listaDias.append(item);
-    }
-}
-
-function atualizarRelogio() {
-    const agora = new Date();
-    const hoje = agora.toLocaleDateString("pt-BR", { timeZone: fuso, weekday: "long" });
-
-    relogio.textContent = agora.toLocaleTimeString("pt-BR", { timeZone: fuso });
-
-    semana.forEach((dia, indice) => {
-        const item = listaDias.children[indice];
-
-        if (hoje.startsWith(dia.nome.toLowerCase())) {
-            item.setAttribute("aria-current", "date");
-            estadoHoje.textContent = dia.trabalho ? "· hoje é dia de trabalho" : "· hoje é folga";
-        } else {
-            item.removeAttribute("aria-current");
-        }
-    });
-}
-
-montarAgenda();
-atualizarRelogio();
-setInterval(atualizarRelogio, 1000);
+estado.classList.toggle("aberta", agendaAberta);
+estado.querySelector("strong").textContent = agendaAberta ? "Agenda aberta" : "Agenda fechada";
 
 const palavras = [
     "Freela",
@@ -413,7 +363,7 @@ montarCertificados();
 const habilidades = [
     { nome: "HTML", nivel: 70, uso: "Páginas organizadas e acessíveis" },
     { nome: "CSS", nivel: 70, uso: "Layouts responsivos e animações" },
-    { nome: "JavaScript", nivel: 70, uso: "Menus, relógio ao vivo e efeitos interativos" },
+    { nome: "JavaScript", nivel: 70, uso: "Menus, filtros e efeitos interativos" },
     { nome: "Git e GitHub", nivel: 70, uso: "Branches, commits e pull requests" }
 ];
 
@@ -473,7 +423,7 @@ const projetos = [
         nome: "Portfólio arthurlago.dev",
         area: "Front-end",
         ano: 2026,
-        texto: "Meu site pessoal, feito do zero e sem frameworks. Tem agenda e relógio no horário de Brasília, animações e páginas em tela cheia.",
+                texto: "Meu site pessoal, feito do zero e sem frameworks. Tem animações, filtro de projetos e páginas em tela cheia.",
         tecnologias: ["HTML", "CSS", "JavaScript", "Git"],
         imagem: "portfolio.jpg",
         site: "https://arthurlago07.github.io/Portfolio-arthurlago-dev/",
