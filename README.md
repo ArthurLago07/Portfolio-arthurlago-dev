@@ -9,7 +9,6 @@ Portfólio de Arthur Lago, desenvolvedor front-end em formação. Reúne meus pr
 ## O que tem no site
 
 - Páginas em tela cheia, com navegação pelo endereço (`#projetos`, `#contato`)
-- Agenda da semana e relógio no horário de Brasília
 - Fundo animado em canvas, que reage ao mouse
 - Projetos com filtro por área
 - Certificados com prévia e PDF
