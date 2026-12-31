@@ -432,15 +432,15 @@ const projetos = [
         codigo: "https://github.com/ArthurLago07/Personal-landing-page"
     },
     {
-        pronto: false,
-        nome: "Projeto 2",
+        pronto: true,
+        nome: "Navalha 61",
         area: "Front-end",
-        ano: 2027,
-        texto: "O que é o site, para quem é e o que ele tem.",
-        tecnologias: ["HTML", "CSS", "JavaScript"],
-        imagem: "projeto-2.jpg",
-        site: "https://",
-        codigo: "https://github.com/ArthurLago07/"
+        ano: 2026,
+        texto: "Site de uma barbearia fictícia da Asa Norte, em Brasília. O cliente escolhe serviço, barbeiro e horário em uma comanda de 4 passos, e o pedido sai pronto para enviar no WhatsApp.",
+        tecnologias: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
+        imagem: "navalha-61.jpg",
+        site: "https://arthurlago07.github.io/navalha-61/",
+        codigo: "https://github.com/ArthurLago07/navalha-61"
     },
     {
         pronto: false,
