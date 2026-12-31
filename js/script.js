@@ -439,8 +439,8 @@ const projetos = [
         texto: "Site de uma barbearia fictícia da Asa Norte, em Brasília. O cliente escolhe serviço, barbeiro e horário em uma comanda de 4 passos, e o pedido sai pronto para enviar no WhatsApp.",
         tecnologias: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
         imagem: "navalha-61.jpg",
-        site: "https://arthurlago07.github.io/navalha-61/",
-        codigo: "https://github.com/ArthurLago07/navalha-61"
+        site: "https://arthurlago07.github.io/Navalha-61/",
+        codigo: "https://github.com/ArthurLago07/Navalha-61"
     },
     {
         pronto: false,
