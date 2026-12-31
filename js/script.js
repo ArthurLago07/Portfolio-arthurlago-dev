@@ -476,6 +476,7 @@ const projetos = [
         texto: "Meu site pessoal, feito do zero e sem frameworks. Tem agenda e relógio no horário de Brasília, animações e páginas em tela cheia.",
         tecnologias: ["HTML", "CSS", "JavaScript", "Git"],
         imagem: "portfolio.jpg",
+        site: "https://arthurlago07.github.io/Portfolio-arthurlago-dev/",
         codigo: "https://github.com/ArthurLago07/Portfolio-arthurlago-dev"
     }
 ];
