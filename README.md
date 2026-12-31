@@ -2,7 +2,7 @@
 
 Portfólio de Arthur Lago, desenvolvedor front-end em formação. Reúne meus projetos, trajetória, certificados e currículo.
 
-**[Ver o site](https://arthurlago07.github.io/Portfolio-arthurlago-dev/)**
+**[Ver o site](https://arthurlagodev.com.br/)**
 
 ![Página inicial do portfólio](img/compartilhar.jpg)
 
