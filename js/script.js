@@ -443,15 +443,15 @@ const projetos = [
         codigo: "https://github.com/ArthurLago07/Navalha-61"
     },
     {
-        pronto: false,
-        nome: "Projeto 3",
+        pronto: true,
+        nome: "Clínica Íris",
         area: "Front-end",
         ano: 2027,
-        texto: "O que é o site, para quem é e o que ele tem.",
-        tecnologias: ["HTML", "CSS", "JavaScript"],
-        imagem: "projeto-3.jpg",
-        site: "https://",
-        codigo: "https://github.com/ArthurLago07/"
+        texto: "Site de uma clínica de estética fictícia da Asa Sul, em Brasília. A pessoa escolhe o que incomoda, vê os tratamentos possíveis e marca a avaliação com a mensagem pronta para o WhatsApp.",
+        tecnologias: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
+        imagem: "clinica-iris.jpg",
+        site: "https://arthurlago07.github.io/Clinica-iris/",
+        codigo: "https://github.com/ArthurLago07/Clinica-iris"
     },
     {
         pronto: false,
